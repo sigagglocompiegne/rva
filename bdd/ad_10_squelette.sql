@@ -389,8 +389,44 @@ COMMENT ON COLUMN r_adresse.an_adresse_cad.dbinsert
 COMMENT ON COLUMN r_adresse.an_adresse_cad.dbupdate
     IS 'Date de mise à jour en base';
     
+-- #################################################################### an_adresse_media ###################################################################
+
+-- r_adresse.an_adresse_media définition
+
+-- Drop table
+
+-- DROP TABLE r_adresse.an_adresse_media;
+
+CREATE TABLE r_adresse.an_adresse_media (
+	gid integer DEFAULT nextval('r_adresse.an_adresse_media_seq'::regclass) NOT NULL, -- Compteur (identifiant interne)
+	id integer NULL, -- Identifiant interne non signifiant de l'objet saisi
+	media text NULL, -- Champ Média de GEO
+	miniature bytea NULL, -- Champ miniature de GEO
+	n_fichier text NULL, -- Nom du fichier
+	t_fichier text NULL, -- Type de média dans GEO
+	op_sai varchar(20) NULL, -- Opérateur de saisie (par défaut login de connexion à GEO)
+	op_maj varchar(20) NULL, -- Opérateur de mise à jour
+	date_sai timestamp NULL, -- Date de la saisie du document
+	t_doc varchar(2) DEFAULT '00'::character varying NULL, -- Type de documents
+	CONSTRAINT an_adresse_media_pkey PRIMARY KEY (gid),
+	CONSTRAINT an_adresse_media_tdoc_fkey FOREIGN KEY (t_doc) REFERENCES r_adresse.lt_typedoc(code)
+);
+COMMENT ON TABLE r_adresse.an_adresse_media IS 'Table gérant les documents intégrés pour la gestion des adresses (arrêté, certificat)';
+
+-- Column comments
+
+COMMENT ON COLUMN r_adresse.an_adresse_media.gid IS 'Compteur (identifiant interne)';
+COMMENT ON COLUMN r_adresse.an_adresse_media.id IS 'Identifiant interne non signifiant de l''objet saisi';
+COMMENT ON COLUMN r_adresse.an_adresse_media.media IS 'Champ Média de GEO';
+COMMENT ON COLUMN r_adresse.an_adresse_media.miniature IS 'Champ miniature de GEO';
+COMMENT ON COLUMN r_adresse.an_adresse_media.n_fichier IS 'Nom du fichier';
+COMMENT ON COLUMN r_adresse.an_adresse_media.t_fichier IS 'Type de média dans GEO';
+COMMENT ON COLUMN r_adresse.an_adresse_media.op_sai IS 'Opérateur de saisie (par défaut login de connexion à GEO)';
+COMMENT ON COLUMN r_adresse.an_adresse_media.date_sai IS 'Date de la saisie du document';
+COMMENT ON COLUMN r_adresse.an_adresse_media.t_doc IS 'Type de documents';
 
 
+  
 -- ####################################################################################################################################################
 -- ###                                                                                                                                              ###
 -- ###                                                                DOMAINES DE VALEURS                                                           ###
@@ -699,7 +735,43 @@ INSERT INTO r_adresse.lt_etat_adr(
     ('05','Supprimé','Construction détruite'),
     ('99','Autre','Autre état'),
     ('00','Non renseigné','*');
-    
+
+
+-- #################################################### Domaine valeur - Type de documents lié à l'adresse  ###############################################
+
+-- r_adresse.lt_typedoc définition
+
+-- Drop table
+
+-- DROP TABLE r_adresse.lt_typedoc;
+
+CREATE TABLE r_adresse.lt_typedoc (
+	code varchar(2) NOT NULL, -- Code de la liste énumérée relative à l'indice de qualité simplifié de l'adresse
+	valeur varchar(80) NOT NULL, -- Valeur de la liste énumérée relative à à l'indice de qualité simplifié de l'adresse
+	CONSTRAINT lt_typedoc_pkey PRIMARY KEY (code)
+);
+COMMENT ON TABLE r_adresse.lt_typedoc IS 'Code permettant de décrire le type de document lié à l''adresse';
+
+-- Column comments
+
+COMMENT ON COLUMN r_adresse.lt_typedoc.code IS 'Code de la liste énumérée relative au type de document lié à l''adresse';
+COMMENT ON COLUMN r_adresse.lt_typedoc.valeur IS 'Valeur de la liste énumérée relative au type de document lié à l''adresse';
+
+-- Permissions
+
+ALTER TABLE r_adresse.lt_typedoc OWNER TO sig_create;
+GRANT ALL ON TABLE r_adresse.lt_typedoc TO sig_create;
+GRANT SELECT ON TABLE r_adresse.lt_typedoc TO sig_read;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE r_adresse.lt_typedoc TO sig_edit;
+
+INSERT INTO r_adresse.lt_typedoc(
+            code, valeur)
+    VALUES
+    ('10','Arrêté de numérotation de voirie'),
+    ('20','Certificat d''adressage'),
+    ('30','Plan d''adressage')
+	;
+
 
 -- ####################################################################################################################################################
 -- ###                                                                                                                                              ###
