@@ -393,6 +393,26 @@ COMMENT ON COLUMN r_adresse.an_adresse_cad.dbupdate
     
 -- #################################################################### an_adresse_media ###################################################################
 
+-- r_adresse.an_adresse_media_seq définition
+
+-- DROP SEQUENCE r_adresse.an_adresse_media_seq;
+
+CREATE SEQUENCE r_adresse.an_adresse_media_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+
+-- Permissions
+
+ALTER SEQUENCE r_adresse.an_adresse_media_seq OWNER TO sig_create;
+GRANT ALL ON SEQUENCE r_adresse.an_adresse_media_seq TO sig_create;
+GRANT ALL ON SEQUENCE r_adresse.an_adresse_media_seq TO PUBLIC;
+GRANT ALL ON SEQUENCE r_adresse.an_adresse_media_seq TO sig_edit;
+
+
 -- r_adresse.an_adresse_media définition
 
 -- Drop table
