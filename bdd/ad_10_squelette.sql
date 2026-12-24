@@ -405,8 +405,7 @@ CREATE TABLE r_adresse.an_adresse_media (
 	n_fichier text NULL, -- Nom du fichier
 	t_fichier text NULL, -- Type de média dans GEO
 	op_sai varchar(20) NULL, -- Opérateur de saisie (par défaut login de connexion à GEO)
-	op_maj varchar(20) NULL, -- Opérateur de mise à jour
-	date_sai timestamp NULL, -- Date de la saisie du document
+	dbinsert timestamp NULL, -- Date de la saisie du document
 	t_doc varchar(2) DEFAULT '00'::character varying NULL, -- Type de documents
 	CONSTRAINT an_adresse_media_pkey PRIMARY KEY (gid),
 	CONSTRAINT an_adresse_media_tdoc_fkey FOREIGN KEY (t_doc) REFERENCES r_adresse.lt_typedoc(code)
@@ -422,7 +421,7 @@ COMMENT ON COLUMN r_adresse.an_adresse_media.miniature IS 'Champ miniature de GE
 COMMENT ON COLUMN r_adresse.an_adresse_media.n_fichier IS 'Nom du fichier';
 COMMENT ON COLUMN r_adresse.an_adresse_media.t_fichier IS 'Type de média dans GEO';
 COMMENT ON COLUMN r_adresse.an_adresse_media.op_sai IS 'Opérateur de saisie (par défaut login de connexion à GEO)';
-COMMENT ON COLUMN r_adresse.an_adresse_media.date_sai IS 'Date de la saisie du document';
+COMMENT ON COLUMN r_adresse.an_adresse_media.dbinsert IS 'Date de la saisie du document';
 COMMENT ON COLUMN r_adresse.an_adresse_media.t_doc IS 'Type de documents';
 
 
