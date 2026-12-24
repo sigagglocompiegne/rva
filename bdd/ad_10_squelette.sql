@@ -476,9 +476,9 @@ GRANT ALL ON SEQUENCE r_adresse.lk_adresse_media_seq TO sig_edit;
 -- DROP TABLE r_adresse.lk_adresse_media;
 
 CREATE TABLE r_adresse.lk_adresse_media (
-	id bigint DEFAULT nextval('r_adresse.lk_adresse_media_seq'::regclass) NOT NULL, -- Identifiant interne non signifiant
-	idadresse bigint NOT NULL, -- Identifiant de l'adresse
-	idmedia bigint NOT NULL, -- Identifiant du média 
+	id int8 DEFAULT nextval('r_adresse.lk_adresse_media_seq'::regclass) NOT NULL, -- Identifiant interne non signifiant
+	idadresse int8 NOT NULL, -- Identifiant de l'adresse
+	idmedia int8 NOT NULL, -- Identifiant du média 
 	CONSTRAINT lk_adresse_media_pkey PRIMARY KEY (id)
 );
 COMMENT ON TABLE r_adresse.lk_adresse_media IS 'Classe d''objets d''association d''un contact à n installations';
