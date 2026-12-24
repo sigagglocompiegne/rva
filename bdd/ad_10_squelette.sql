@@ -428,8 +428,7 @@ CREATE TABLE r_adresse.an_adresse_media (
 	n_fichier text NULL, -- Nom du fichier
 	t_fichier text NULL, -- Type de média dans GEO
 	op_sai varchar(20) NULL, -- Opérateur de saisie (par défaut login de connexion à GEO)
-	op_maj varchar(20) NULL, -- Opérateur de mise à jour
-	bdinsert timestamp NULL, -- Date de la saisie du document
+	dbinsert timestamp NULL, -- Date de la saisie du document
 	t_doc varchar(2) DEFAULT '00'::character varying NULL, -- Type de documents
 	CONSTRAINT an_adresse_media_pkey PRIMARY KEY (idmedia),
 	CONSTRAINT an_adresse_media_tdoc_fkey FOREIGN KEY (t_doc) REFERENCES r_adresse.lt_typedoc(code)
