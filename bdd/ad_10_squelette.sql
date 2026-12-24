@@ -30,6 +30,7 @@ DROP TABLE IF EXISTS r_adresse.lt_qual_adr;
 DROP TABLE IF EXISTS r_adresse.lt_dest_adr;
 DROP TABLE IF EXISTS r_adresse.lt_etat_adr;
 DROP TABLE IF EXISTS r_adresse.lt_typedoc;
+DROP TABLE IF EXISTS r_adresse.lk_adresse_media;
 
 
 -- ####################################################################################################################################################
@@ -446,6 +447,47 @@ COMMENT ON COLUMN r_adresse.an_adresse_media.op_sai IS 'Opérateur de saisie (pa
 COMMENT ON COLUMN r_adresse.an_adresse_media.dbinsert IS 'Date de la saisie du document';
 COMMENT ON COLUMN r_adresse.an_adresse_media.t_doc IS 'Type de documents';
 
+-- #################################################################### lk_adresse_media ###################################################################
+
+-- r_adresse.lk_adresse_media_seq définition
+
+-- DROP SEQUENCE r_adresse.lk_adresse_media_seq;
+
+CREATE SEQUENCE r_adresse.lk_adresse_media_seq
+	INCREMENT BY 1
+	MINVALUE 1
+	MAXVALUE 9223372036854775807
+	START 1
+	CACHE 1
+	NO CYCLE;
+
+-- Permissions
+
+ALTER SEQUENCE r_adresse.lk_adresse_media_seq OWNER TO sig_create;
+GRANT ALL ON SEQUENCE r_adresse.lk_adresse_media_seq TO sig_create;
+GRANT ALL ON SEQUENCE r_adresse.lk_adresse_media_seq TO PUBLIC;
+GRANT ALL ON SEQUENCE r_adresse.lk_adresse_media_seq TO sig_edit;
+
+
+-- r_adresse.lk_adresse_media définition
+
+-- Drop table
+
+-- DROP TABLE r_adresse.lk_adresse_media;
+
+CREATE TABLE r_adresse.lk_adresse_media (
+	id bigint DEFAULT nextval('r_adresse.lk_adresse_media_seq'::regclass) NOT NULL, -- Identifiant interne non signifiant
+	idadresse bigint NOT NULL, -- Identifiant de l'adresse
+	idmedia bigint NOT NULL, -- Identifiant du média 
+	CONSTRAINT lk_adresse_media_pkey PRIMARY KEY (id)
+);
+COMMENT ON TABLE r_adresse.lk_adresse_media IS 'Classe d''objets d''association d''un contact à n installations';
+
+-- Column comments
+
+COMMENT ON COLUMN r_adresse.lk_adresse_media.id IS 'Identifiant interne non signifiant';
+COMMENT ON COLUMN r_adresse.lk_adresse_media.idadresse IS 'Identifiant de l''adresse';
+COMMENT ON COLUMN r_adresse.lk_adresse_media.idmedia IS 'Identifiant du média';
 
   
 -- ####################################################################################################################################################
