@@ -421,31 +421,39 @@ GRANT ALL ON SEQUENCE r_adresse.an_adresse_media_seq TO sig_edit;
 -- DROP TABLE r_adresse.an_adresse_media;
 
 CREATE TABLE r_adresse.an_adresse_media (
-	gid integer DEFAULT nextval('r_adresse.an_adresse_media_seq'::regclass) NOT NULL, -- Compteur (identifiant interne)
-	id integer NULL, -- Identifiant interne non signifiant de l'objet saisi
+	idmedia int8 DEFAULT nextval('r_adresse.an_adresse_media_seq'::regclass) NOT NULL, -- Compteur (identifiant interne)
+	idadresse int8 NULL, -- Identifiant interne non signifiant de l'objet saisi
 	media text NULL, -- Champ Média de GEO
 	miniature bytea NULL, -- Champ miniature de GEO
 	n_fichier text NULL, -- Nom du fichier
 	t_fichier text NULL, -- Type de média dans GEO
 	op_sai varchar(20) NULL, -- Opérateur de saisie (par défaut login de connexion à GEO)
-	dbinsert timestamp NULL, -- Date de la saisie du document
+	op_maj varchar(20) NULL, -- Opérateur de mise à jour
+	bdinsert timestamp NULL, -- Date de la saisie du document
 	t_doc varchar(2) DEFAULT '00'::character varying NULL, -- Type de documents
-	CONSTRAINT an_adresse_media_pkey PRIMARY KEY (gid),
+	CONSTRAINT an_adresse_media_pkey PRIMARY KEY (idmedia),
 	CONSTRAINT an_adresse_media_tdoc_fkey FOREIGN KEY (t_doc) REFERENCES r_adresse.lt_typedoc(code)
 );
 COMMENT ON TABLE r_adresse.an_adresse_media IS 'Table gérant les documents intégrés pour la gestion des adresses (arrêté, certificat)';
 
 -- Column comments
 
-COMMENT ON COLUMN r_adresse.an_adresse_media.gid IS 'Compteur (identifiant interne)';
-COMMENT ON COLUMN r_adresse.an_adresse_media.id IS 'Identifiant interne non signifiant de l''objet saisi';
+COMMENT ON COLUMN r_adresse.an_adresse_media.idmedia IS 'Compteur (identifiant interne)';
+COMMENT ON COLUMN r_adresse.an_adresse_media.idadresse IS 'Identifiant interne non signifiant de l''objet saisi';
 COMMENT ON COLUMN r_adresse.an_adresse_media.media IS 'Champ Média de GEO';
 COMMENT ON COLUMN r_adresse.an_adresse_media.miniature IS 'Champ miniature de GEO';
 COMMENT ON COLUMN r_adresse.an_adresse_media.n_fichier IS 'Nom du fichier';
 COMMENT ON COLUMN r_adresse.an_adresse_media.t_fichier IS 'Type de média dans GEO';
 COMMENT ON COLUMN r_adresse.an_adresse_media.op_sai IS 'Opérateur de saisie (par défaut login de connexion à GEO)';
-COMMENT ON COLUMN r_adresse.an_adresse_media.dbinsert IS 'Date de la saisie du document';
+COMMENT ON COLUMN r_adresse.an_adresse_media.bdinsert IS 'Date de la saisie du document';
 COMMENT ON COLUMN r_adresse.an_adresse_media.t_doc IS 'Type de documents';
+
+-- Permissions
+
+ALTER TABLE r_adresse.an_adresse_media OWNER TO sig_create;
+GRANT ALL ON TABLE r_adresse.an_adresse_media TO sig_create;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE r_adresse.an_adresse_media TO sig_edit;
+GRANT SELECT ON TABLE r_adresse.an_adresse_media TO sig_read;
 
 -- #################################################################### lk_adresse_media ###################################################################
 
